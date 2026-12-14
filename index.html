@@ -149,6 +149,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance;margi
 .trad{font-size:.74rem}
 
 @media (prefers-reduced-motion: reduce){ .card{transition:none} .rail button{transition:none} }
+.front .shortcut{margin-top:.6rem;font-size:clamp(1.2rem,5cqi,1.7rem);font-weight:700;color:var(--elcolor)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 
@@ -170,7 +171,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance;margi
 
   <nav class="rail" id="rail" aria-label="Jump to card"></nav>
 
-  <p class="src">Study cards: the core first, then signs, planets, elements, modes, houses, and basics</p>
+  <p class="src">Study cards: signs, planets, elements, houses, and modes</p>
 </div>
 
 <script>
@@ -496,63 +497,19 @@ function front(glyph, name, mono, tagline, extra){
   return `${extra||''}<div class="glyph">${glyph}</div><h2>${name}</h2><div class="dates">${mono}</div><div class="tagline">${tagline}</div><div class="hint">Tap to flip · Swipe for next</div>`;
 }
 
-/* ---------- BASICS (class patterns and tricks) ---------- */
-const BASICS = [
-{n:"1",title:"Counting tricks",tag:"Signs by number",line:"Elements repeat in a cycle of four. Modes repeat in a cycle of three.",
- pts:["Element: 1 Fire, 2 Earth, 3 Air, 4 Water, then repeat (5 Fire, 6 Earth...)","Mode: 1 cardinal, 2 fixed, 3 mutable, then repeat","Houses mirror signs: house 5 is the Leo house","Angular houses 1, 4, 7, 10 are the cardinal numbers"]},
-{n:"2",title:"Aspects by counting",tag:"Signs apart",line:"Count signs apart to find the aspect.",
- pts:["Sextile: 2 apart (60°), same polarity","Square: 3 apart (90°), same mode","Trine: 4 apart (120°), same element","Opposition: 6 apart (180°)","Orbs: 10° when the Sun, Moon, or Rising is involved, 5° otherwise"]},
-{n:"3",title:"What, how, where",tag:"Reading unit",line:"Planet = what. Sign = how. House = where.",
- pts:["The planet is the actor, the sign the costume, the house the stage","Read in that order every time","Personality reacts, soul chooses: Sun is personality, Rising is soul (class material)"]},
-{n:"4",title:"The transit ladder",tag:"Slow planets",line:"The slower the planet, the heavier the feel.",
- pts:["Jupiter is a gift, Saturn a knock, Uranus a jolt, Neptune a fog, Pluto an oven","Pace per sign: Jupiter about 1, Saturn 2 to 2.5, Uranus 7, Neptune about 14, Pluto about 20 years","Cycle: 12, 28 to 29, 84, 164, 248 years","Slowest: Pluto, then Neptune, then Uranus, then Saturn","Outer planet within about 3° of the Sun, Rising, or Midheaven is the big one"]},
-{n:"5",title:"The Sun clock",tag:"Houses by time of day",line:"Picture the Sun’s day around the wheel.",
- pts:["Sunrise: 1st house","Noon, the top: 10th house, the Midheaven","Sunset: 6th to 7th","Midnight, the bottom: 4th house","Houses 1 to 6 are below the horizon, 7 to 12 above"]},
-{n:"6",title:"Study order for a read",tag:"The five steps",line:"Sun, Rising, Moon, then the rest, then the shape.",
- pts:["1. The Sun: personality type, high road or low road, personality or soul?","2. The Rising: the soul","3. The Moon: how it responds under stress","4. The elements and modes: count the planets","5. Then the houses, starting with the Sun’s house"]}
-];
 
-/* ---------- CORE (ten things to know cold) ---------- */
-const CORE = [
-{n:"1",title:"Sign order and numbers",tag:"Say a number, think the sign",line:"Aries 1 through Pisces 12.",
- pts:["1 Aries, 2 Taurus, 3 Gemini, 4 Cancer","5 Leo, 6 Virgo, 7 Libra, 8 Scorpio","9 Sagittarius, 10 Capricorn, 11 Aquarius, 12 Pisces","Drill: say 7, then say Libra"]},
-{n:"2",title:"Element and mode by counting",tag:"Two cycles",line:"Count down the signs in order. The elements and modes just repeat.",
- pts:["Elements go Fire, Earth, Air, Water, then start over","Modes go Cardinal, Fixed, Mutable, then start over","Check: Libra is sign 7. Seven signs in, the elements are on Air and the modes on Cardinal"]},
-{n:"3",title:"Seven verbs",tag:"Element and mode in one word each",line:"Fire acts, Earth builds, Air connects, Water feels. Cardinal starts, Fixed holds, Mutable adapts.",
- pts:["Say mode first, then element: mutable earth is Virgo","The verbs tell look-alike signs apart"]},
-{n:"4",title:"Rulers, in sign order",tag:"Modern rulers",line:"Mars, Venus, Mercury, Moon, Sun, Mercury, Venus, Pluto, Jupiter, Saturn, Uranus, Neptune.",
- pts:["Mercury and Venus each rule two signs","Scorpio, Aquarius and Pisces also have traditional rulers (Mars, Saturn, Jupiter)","The sign order of rulers is the same 12 beats as the sign order"]},
-{n:"5",title:"One word per sign",tag:"The sign in a word",line:"Initiates, builds, connects, protects, expresses, refines, balances, transforms, expands, structures, detaches, dissolves.",
- pts:["Aries initiates, Taurus builds, Gemini connects, Cancer protects","Leo expresses, Virgo refines, Libra balances, Scorpio transforms","Sagittarius expands, Capricorn structures, Aquarius detaches, Pisces dissolves"]},
-{n:"6",title:"One word per planet",tag:"The actor in a word",line:"Sun personality, Moon needs, Mercury mind, Venus values, Mars drive, Jupiter more, Saturn lessons, Uranus change, Neptune dreams, Pluto power.",
- pts:["Ten planets, ten words","Jupiter is more, Saturn is less (limits)"]},
-{n:"7",title:"The reading line",tag:"What, how, where",line:"Planet is what. Sign is how. House is where.",
- pts:["The planet is the actor, the sign the costume, the house the stage","Sun is personality, Rising is soul, Moon is feeling","Personality reacts, soul chooses"]},
-{n:"8",title:"Aspects by counting",tag:"Signs apart",line:"Sextile 2 signs apart, square 3, trine 4, opposition 6.",
- pts:["Sextile 60°, square 90°, trine 120°, opposition 180°","Same element is a trine. Same mode is a square or opposition","Orbs: 10° with the Sun, Moon or Rising, 5° otherwise"]},
-{n:"9",title:"Houses",tag:"The stage",line:"House number is the sign number. Angles are 1, 4, 7, 10.",
- pts:["1 self, 2 money, 3 mind, 4 home, 5 joy, 6 service","7 partner, 8 merge, 9 meaning, 10 career, 11 community, 12 hidden","The Sun's house matters most"]},
-{n:"10",title:"The transit ladder",tag:"Slow planets, heavy feel",line:"Jupiter a gift, Saturn a knock, Uranus a jolt, Neptune a fog, Pluto an oven.",
- pts:["An outer planet within about 3° of the Sun, Rising or Midheaven is the big one","Saturn can last about a year","Years around: 12, 28 to 29, 84, 164, 248"]}
-];
+
+
+
+const SHORTCUT = {Aries:"I am", Gemini:"I think, I think", Virgo:"I fix"};
 
 /* ---------- decks ---------- */
 const DECKS = {
-  core:{ label:"Core", items:CORE, plural:"card",
-    color:()=>ELCOLOR.Gold,
-    rail:b=>({html:b.n, title:b.title, color:ELCOLOR.Gold}),
-    counter:()=>"Core",
-    front:b=>front(b.n, b.title, b.tag, b.line).replace('class="glyph"','class="glyph num"'),
-    back:b=>`
-      ${bhead(b.n, b.title, "Core")}
-      ${block("Know cold", `<p class="lifelesson">${b.line}</p>`)}
-      ${block("Detail", bullets(b.pts))}`
-  },
   signs:{ label:"Signs", items:SIGNS, plural:"sign",
     color:s=>ELCOLOR[s.element],
     rail:s=>({html:s.glyph+VS, title:s.name, color:ELCOLOR[s.element]}),
     counter:s=>`${s.element} sign`,
-    front:s=>front(s.glyph+VS, s.name, s.dates, s.tagline, `<div class="housenum">${parseInt(s.house,10)}</div>`),
+    front:s=>front(s.glyph+VS, s.name, s.dates, s.tagline, `<div class="housenum">${parseInt(s.house,10)}</div>`).replace('<div class="hint">', (SHORTCUT[s.name]?`<div class="shortcut">“${SHORTCUT[s.name]}”</div>`:'')+'<div class="hint">'),
     back:s=>`
       ${bhead(s.glyph+VS, s.name, `${s.element} · ${s.mode}`)}
       <p class="label">Correspondences</p>
@@ -562,12 +519,6 @@ const DECKS = {
       ${block(`Qualities of the planet (${s.ruler})`, `<div class="chips">${chips(s.planetQ)}</div>`)}
       ${block("Life lesson", `<p class="lifelesson">${s.lifeLesson}</p>`)}
       ${roads(s.evolved, s.unevolved)}
-      ${block(`${s.name} wearing each planet (planet = what, sign = how)`, facts(s.prow.map(r=>[r[0]+(r[1]?` <span class="trad">${r[1]}</span>`:''),`<b>At best:</b> ${r[2]}<br><b>Trap:</b> ${r[3]}`])))}
-      ${block(`${s.name} on the cusp of each house`, facts(s.cusps.map((c,i)=>[HOUSE_LABELS[i],c])))}
-      <p class="note">Cusp lines are from Cafe Astrology and stand in for Level 2 until it arrives.</p>
-      ${block(`Outer planets in ${s.name} (a generation)`, facts(s.gen.map(g=>[g[0]+" · "+g[1],g[2]])))}
-      ${block(`Other signs, counted from ${parseInt(s.house,10)}`, facts([["Opposition (6 apart)",s.pairs.opp],["Square (3 apart)",s.pairs.sq],["Trine (4 apart)",s.pairs.tr],["Sextile (2 apart)",s.pairs.sx]]))}
-      ${block("Telling look-alikes apart", facts(s.look.map(l=>["Versus "+l[0],l[1]])))}
       ${block("Personality (the Sun side, compulsive)", `<p class="lifelesson">${s.pers}</p>`)}
       ${block("Soul (the Rising side, conscious)", `<p class="lifelesson">${s.soul}</p>`)}
       <p class="note">Class material on personality and soul, kept separate from the Bailey book layer. Personality reacts, soul chooses.</p>
@@ -640,16 +591,6 @@ const DECKS = {
       ${block("Group, trio and half", bullets([GROUPNOTE[GROUPS[h.n]]].concat(h.mystical?["Mystical house: roots, death and rebirth, the unseen. The houses of endings"]:[]).concat([BANDNOTE[h.band],HALFNOTE[h.half]]).concat(OPPNOTE[h.n]?[OPPNOTE[h.n]]:[])))}
       <p class="note">House number matches sign number. Angular houses (1, 4, 7, 10) match the cardinal signs.</p>`
   },
-  basics:{ label:"Basics", items:BASICS, plural:"card",
-    color:()=>ELCOLOR.Gold,
-    rail:b=>({html:b.n, title:b.title, color:ELCOLOR.Gold}),
-    counter:()=>"Basics",
-    front:b=>front(b.n, b.title, b.tag, b.line).replace('class="glyph"','class="glyph num"'),
-    back:b=>`
-      ${bhead(b.n, b.title, "Basics")}
-      ${block("The rule", `<p class="lifelesson">${b.line}</p>`)}
-      ${block("Work it through", bullets(b.pts))}`
-  },
   modes:{ label:"Modes", items:MODES, plural:"mode",
     color:()=>ELCOLOR.Gold,
     rail:m=>({html:m.letter, title:m.name, color:ELCOLOR.Gold}),
@@ -669,7 +610,7 @@ const DECKS = {
 };
 
 /* ---------- engine ---------- */
-let deckKey = "core", idx = 0, flipped = false;
+let deckKey = "signs", idx = 0, flipped = false;
 const rail = document.getElementById('rail');
 const cardEl = document.getElementById('card');
 const frontEl = document.getElementById('front');
